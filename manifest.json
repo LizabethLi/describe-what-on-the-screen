@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "AI Web Reader",
+  "description": "Summarize, interpret charts, and translate web pages with AI.",
+  "version": "0.1.0",
+  "permissions": ["activeTab", "tabs", "scripting", "sidePanel", "storage"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "src/background/background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "AI Web Reader",
+    "default_popup": "src/popup/popup.html"
+  },
+  "side_panel": {
+    "default_path": "src/sidepanel/sidepanel.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["src/content/contentScript.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

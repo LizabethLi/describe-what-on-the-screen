@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <title>AI Web Reader</title>
+    <link rel="stylesheet" href="../styles/popup.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>AI 网页内容理解</h1>
+      <div class="card" id="mode-card">
+        <h2>工作模式</h2>
+        <div class="options" id="mode-options">
+          <button class="option-button" data-value="selection">局部理解（截图）</button>
+          <button class="option-button" data-value="page">整页理解（自动）</button>
+        </div>
+      </div>
+
+      <div class="card" id="task-card">
+        <h2>任务类型</h2>
+        <div class="options" id="task-options">
+          <button class="option-button" data-value="summarize">网页内容理解</button>
+          <button class="option-button" data-value="chart">数据图表解读</button>
+          <button class="option-button" data-value="translate">网页翻译</button>
+        </div>
+        <label for="target-lang">目标语言（翻译任务）</label>
+        <input type="text" id="target-lang" placeholder="例如：zh-CN / en" />
+      </div>
+
+      <button class="primary" id="start-btn">开始分析</button>
+      <div class="status" id="status-text"></div>
+    </div>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
